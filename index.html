@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BT PHOTOGRAPHY — Visual Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for editorial accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0a0c',
+                        surface: '#121216',
+                        borderSubtle: '#222228',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for dark mode aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272e;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f4a;
+        }
+
+        /* Subtle fade-in animation for filtered gallery items */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .gallery-item-animate {
+            animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Prevent background scrolling when lightbox is active */
+        body.lightbox-open {
+            overflow: hidden;
+        }
+
+        /* Masonry column layout for responsive editorial grid */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.25rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.25rem;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-white selection:text-black">
+
+    <!-- Sticky Minimalist Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/75 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Title -->
+            <a href="#hero" class="text-sm sm:text-base font-semibold tracking-[0.22em] text-white uppercase hover:opacity-80 transition-opacity">
+                BT <span class="font-light text-zinc-400">PHOTOGRAPHY</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.18em] uppercase text-zinc-400">
+                <a href="#gallery" class="hover:text-white transition-colors py-2">Gallery</a>
+                <a href="#about" class="hover:text-white transition-colors py-2">About</a>
+                <a href="#contact" class="hover:text-white transition-colors py-2">Contact</a>
+                <a href="#contact" class="px-4 py-2 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-all duration-300">
+                    Book Shoot
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 text-zinc-300 hover:text-white transition-colors rounded-lg">
+                <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-b border-white/10 px-6 py-5">
+            <div class="flex flex-col space-y-4 text-xs font-medium tracking-[0.2em] uppercase text-zinc-300">
+                <a href="#gallery" class="mobile-nav-link hover:text-white py-2">Gallery</a>
+                <a href="#about" class="mobile-nav-link hover:text-white py-2">About</a>
+                <a href="#contact" class="mobile-nav-link hover:text-white py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+        <!-- Full-bleed Backdrop Image -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2000&q=85" 
+                onerror="this.src='https://placehold.co/1920x1080/111114/666670?text=BT+PHOTOGRAPHY'"
+                alt="Photographer silhouette against moody landscape" 
+                class="w-full h-full object-cover object-center scale-105 opacity-60"
+            >
+            <!-- Gradient Overlays for Depth & Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/70 via-transparent to-obsidian/70"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto pt-16">
+            <p class="text-[11px] sm:text-xs font-medium tracking-[0.35em] uppercase text-zinc-300 mb-5">
+                Editorial &bull; Automotive &bull; Lifestyle
+            </p>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-white leading-[1.08] mb-6">
+                Frames that hold <br class="hidden sm:block">
+                <span class="font-serif italic font-normal text-zinc-200">quiet intensity.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-300/90 max-w-xl mx-auto font-light leading-relaxed mb-10">
+                Capturing raw atmosphere, natural light, and timeless movement across portraits, machines, landscapes, and city nights.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#gallery" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-black text-xs font-semibold tracking-[0.18em] uppercase hover:bg-zinc-200 transition-all duration-300 shadow-lg shadow-white/5">
+                    Explore Gallery
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/25 bg-white/5 backdrop-blur-sm text-white text-xs font-semibold tracking-[0.18em] uppercase hover:bg-white/15 transition-all duration-300">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <a href="#gallery" aria-label="Scroll to gallery" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-zinc-400 hover:text-white transition-colors animate-bounce">
+            <i class="fa-solid fa-chevron-down text-sm"></i>
+        </a>
+    </section>
+
+    <!-- Main Gallery Section -->
+    <section id="gallery" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+        <!-- Section Header & Filter Buttons -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16">
+            <div>
+                <p class="text-xs tracking-[0.25em] uppercase text-zinc-500 mb-2">Selected Works</p>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Curated Archive</h2>
+            </div>
+
+            <!-- Interactive Category Filter Pills -->
+            <div id="filter-container" class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 bg-white text-black">
+                    All
+                </button>
+                <button data-filter="Portraits" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 bg-surface text-zinc-400 border border-borderSubtle hover:text-white hover:border-zinc-500">
+                    Portraits
+                </button>
+                <button data-filter="Automotive" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 bg-surface text-zinc-400 border border-borderSubtle hover:text-white hover:border-zinc-500">
+                    Automotive
+                </button>
+                <button data-filter="Nature" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 bg-surface text-zinc-400 border border-borderSubtle hover:text-white hover:border-zinc-500">
+                    Nature
+                </button>
+                <button data-filter="Night" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 bg-surface text-zinc-400 border border-borderSubtle hover:text-white hover:border-zinc-500">
+                    Night
+                </button>
+            </div>
+        </div>
+
+        <!-- Masonry Grid Container (Populated by JavaScript) -->
+        <div id="gallery-grid" class="masonry-grid">
+            <!-- Gallery items are dynamically rendered here -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-28 bg-surface/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Photographer Portrait -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1000&q=80" 
+                            onerror="this.src='https://placehold.co/800x1000/18181d/666670?text=Photographer+Portrait'"
+                            alt="Photographer holding camera" 
+                            class="w-full h-[420px] sm:h-[520px] object-cover object-center grayscale hover:grayscale-0 transition-all duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs text-zinc-300">
+                            <span class="tracking-[0.2em] uppercase">Visual Storyteller</span>
+                            <span class="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">Available Worldwide</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio & Gear List -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <p class="text-xs tracking-[0.25em] uppercase text-zinc-500 mb-3">Behind The Lens</p>
+                        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-6">
+                            Turning fleeting light into lasting visuals.
+                        </h2>
+                        <p class="text-zinc-300/90 leading-relaxed font-light mb-4">
+                            I’m the creator behind <strong class="text-white font-medium">BT PHOTOGRAPHY</strong>. My approach blends candid documentary storytelling with clean, moody color grading. Whether it’s an intimate outdoor portrait session, a rolling automotive shoot at golden hour, or quiet neon streets after midnight, I focus on creating frames that feel authentic and cinematic.
+                        </p>
+                        <p class="text-zinc-400 leading-relaxed font-light">
+                            Every shoot is tailored to the mood and story you want to tell—from location scouting and lighting direction to high-resolution editorial retouching.
+                        </p>
+                    </div>
+
+                    <!-- Gear List Cards -->
+                    <div>
+                        <h3 class="text-xs font-semibold tracking-[0.22em] uppercase text-zinc-400 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-camera text-zinc-500"></i> Primary Kit & Gear
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="p-4 rounded-xl bg-obsidian border border-borderSubtle hover:border-zinc-700 transition-colors">
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Camera Body</p>
+                                <p class="text-sm font-medium text-zinc-100">Sony Alpha A7 IV (Full-Frame)</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian border border-borderSubtle hover:border-zinc-700 transition-colors">
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Portrait Prime</p>
+                                <p class="text-sm font-medium text-zinc-100">85mm f/1.4 GM Lens</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian border border-borderSubtle hover:border-zinc-700 transition-colors">
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Versatile Zoom</p>
+                                <p class="text-sm font-medium text-zinc-100">24–70mm f/2.8 GM II</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian border border-borderSubtle hover:border-zinc-700 transition-colors">
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Lighting & Post</p>
+                                <p class="text-sm font-medium text-zinc-100">Godox AD200 Pro &bull; Lightroom / Photoshop</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto text-center">
+        <p class="text-xs tracking-[0.25em] uppercase text-zinc-500 mb-3">Inquiries & Bookings</p>
+        <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-5">
+            Let’s create something memorable.
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 font-light max-w-xl mx-auto mb-12 leading-relaxed">
+            Currently booking portraits, automotive features, events, and commercial shoots. Reach out directly through your preferred platform below.
+        </p>
+
+        <!-- Quick Booking Links Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto">
+            <!-- Email -->
+            <a href="mailto:sandewdulmithranasingha006@gmail.com" class="group p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-white/40 hover:bg-zinc-900 transition-all duration-300 flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-300">
+                    <i class="fa-regular fa-envelope text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white tracking-wide">Email</h3>
+                    <p class="text-xs text-zinc-400 mt-1">sandewdulmithranasingha006@gmail.com</p>
+                </div>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/94755720006" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-emerald-400/50 hover:bg-zinc-900 transition-all duration-300 flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-emerald-500 group-hover:text-black group-hover:border-emerald-400 transition-all duration-300">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white tracking-wide">WhatsApp</h3>
+                    <p class="text-xs text-zinc-400 mt-1">075 572 0006</p>
+                </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/sadew_ranasingha?dmpr=MXgzZmxmbzA5Zm4zaA==" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-pink-400/50 hover:bg-zinc-900 transition-all duration-300 flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-500 transition-all duration-300">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white tracking-wide">Instagram</h3>
+                    <p class="text-xs text-zinc-400 mt-1">@sadew_ranasingha</p>
+                </div>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/19qe5QUwq6/" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-blue-400/50 hover:bg-zinc-900 transition-all duration-300 flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-blue-600 group-hover:border-blue-500 transition-all duration-300">
+                    <i class="fa-brands fa-facebook-f text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white tracking-wide">Facebook</h3>
+                    <p class="text-xs text-zinc-400 mt-1">sadewranasingha</p>
+                </div>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@sandewranasingha0415?_r=1&amp;_t=ZS-9Cewn9sq9Kg" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-cyan-400/50 hover:bg-zinc-900 transition-all duration-300 flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-black group-hover:border-zinc-400 transition-all duration-300">
+                    <i class="fa-brands fa-tiktok text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white tracking-wide">TikTok</h3>
+                    <p class="text-xs text-zinc-400 mt-1">@sandewranasingha0415</p>
+                </div>
+            </a>
+
+            <!-- Phone -->
+            <a href="tel:+94728568836" class="group p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-sky-400/50 hover:bg-zinc-900 transition-all duration-300 flex flex-col items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-sky-500 group-hover:text-black group-hover:border-sky-400 transition-all duration-300">
+                    <i class="fa-solid fa-phone text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white tracking-wide">Phone</h3>
+                    <p class="text-xs text-zinc-400 mt-1">072 856 8836</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-white/5 py-8 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>&copy; <span id="year"></span> BT PHOTOGRAPHY. All rights reserved.</p>
+            <p class="tracking-[0.15em] uppercase">Crafted for Visual Impact</p>
+        </div>
+    </footer>
+
+    <!-- Full-Screen Lightbox Modal -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-300">
+        <!-- Close Button -->
+        <button id="lightbox-close" aria-label="Close Lightbox" class="absolute top-5 right-5 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <!-- Image Counter -->
+        <div id="lightbox-counter" class="absolute top-6 left-6 z-20 text-xs font-medium tracking-[0.2em] text-zinc-400">
+            1 / 12
+        </div>
+
+        <!-- Previous Arrow -->
+        <button id="lightbox-prev" aria-label="Previous Image" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Next Arrow -->
+        <button id="lightbox-next" aria-label="Next Image" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Main Image Display -->
+        <div class="relative max-w-5xl w-full max-h-[78vh] flex items-center justify-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-full object-contain rounded-lg shadow-2xl transition-opacity duration-200">
+        </div>
+
+        <!-- Caption (Title & Category) -->
+        <div class="mt-5 text-center px-4">
+            <h3 id="lightbox-title" class="text-base sm:text-lg font-medium text-white tracking-wide"></h3>
+            <p id="lightbox-category" class="text-xs uppercase tracking-[0.22em] text-zinc-400 mt-1"></p>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Portfolio Photo Data (Unsplash High-Res)
+        // ==========================================
+        const photos = [
+            {
+                id: 1,
+                title: "Golden Hour Gaze",
+                category: "Portraits",
+                url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
+                alt: "Warm natural light portrait"
+            },
+            {
+                id: 2,
+                title: "Midnight GT3 RS",
+                category: "Automotive",
+                url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+                alt: "Dark sports car rear profile"
+            },
+            {
+                id: 3,
+                title: "Misty Alpine Ridge",
+                category: "Nature",
+                url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+                alt: "Dramatic mountain peaks in mist"
+            },
+            {
+                id: 4,
+                title: "Neon Rain Reflections",
+                category: "Night",
+                url: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80",
+                alt: "City skyline glowing at night"
+            },
+            {
+                id: 5,
+                title: "Studio Silhouette",
+                category: "Portraits",
+                url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80",
+                alt: "Moody editorial portrait"
+            },
+            {
+                id: 6,
+                title: "Canyon Drift",
+                category: "Automotive",
+                url: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80",
+                alt: "Supercars parked against dark backdrop"
+            },
+            {
+                id: 7,
+                title: "Quiet Pine Valley",
+                category: "Nature",
+                url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+                alt: "Sunlight filtering through dark forest"
+            },
+            {
+                id: 8,
+                title: "After Hours Crossing",
+                category: "Night",
+                url: "https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1200&q=80",
+                alt: "Late night neon typography and glow"
+            },
+            {
+                id: 9,
+                title: "Urban Solitude",
+                category: "Portraits",
+                url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80",
+                alt: "Candid street portrait"
+            },
+            {
+                id: 10,
+                title: "Apex Curve",
+                category: "Automotive",
+                url: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+                alt: "Sleek black coupe headlight detail"
+            },
+            {
+                id: 11,
+                title: "Coastal Storm",
+                category: "Nature",
+                url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+                alt: "Ocean waves at dusk"
+            },
+            {
+                id: 12,
+                title: "Midnight Express",
+                category: "Night",
+                url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80",
+                alt: "Aerial view of glowing night city"
+            }
+        ];
+
+        // ==========================================
+        // 2. State & DOM References
+        // ==========================================
+        let currentFilter = 'all';
+        let filteredPhotos = [...photos];
+        let currentLightboxIndex = 0;
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxCategory = document.getElementById('lightbox-category');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ==========================================
+        // 3. Render Masonry Gallery
+        // ==========================================
+        function renderGallery(filter = 'all') {
+            currentFilter = filter;
+            filteredPhotos = filter === 'all'
+                ? [...photos]
+                : photos.filter(p => p.category === filter);
+
+            galleryGrid.innerHTML = '';
+
+            filteredPhotos.forEach((photo, index) => {
+                const item = document.createElement('div');
+                item.className = 'masonry-item gallery-item-animate group relative rounded-2xl overflow-hidden bg-surface border border-white/5 cursor-pointer';
+                item.style.animationDelay = `${index * 45}ms`;
+
+                item.innerHTML = `
+                    <img
+                        src="${photo.url}"
+                        alt="${photo.alt}"
+                        loading="lazy"
+                        onerror="this.src='https://placehold.co/800x1000/121216/666670?text=${encodeURIComponent(photo.title)}'"
+                        class="w-full h-auto object-cover block transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <span class="text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-300 mb-1">${photo.category}</span>
+                        <h3 class="text-base font-medium text-white tracking-wide">${photo.title}</h3>
+                    </div>
+                `;
+
+                item.addEventListener('click', () => openLightbox(index));
+                galleryGrid.appendChild(item);
+            });
+        }
+
+        // ==========================================
+        // 4. Category Filter Interaction
+        // ==========================================
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                // Update active pill styling
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-black', 'active');
+                    b.classList.add('bg-surface', 'text-zinc-400', 'border', 'border-borderSubtle');
+                });
+                btn.classList.remove('bg-surface', 'text-zinc-400', 'border', 'border-borderSubtle');
+                btn.classList.add('bg-white', 'text-black', 'active');
+
+                renderGallery(filter);
+            });
+        });
+
+        // ==========================================
+        // 5. Full-Screen Lightbox Controls
+        // ==========================================
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            // Trigger reflow for smooth opacity fade-in
+            void lightbox.offsetWidth;
+            lightbox.classList.remove('opacity-0');
+            document.body.classList.add('lightbox-open');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            document.body.classList.remove('lightbox-open');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+            }, 280);
+        }
+
+        function updateLightboxContent() {
+            const photo = filteredPhotos[currentLightboxIndex];
+            if (!photo) return;
+
+            lightboxImg.style.opacity = '0.35';
+            setTimeout(() => {
+                lightboxImg.src = photo.url;
+                lightboxImg.alt = photo.alt;
+                lightboxTitle.textContent = photo.title;
+                lightboxCategory.textContent = photo.category;
+                lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${filteredPhotos.length}`;
+                lightboxImg.style.opacity = '1';
+            }, 120);
+        }
+
+        function showPrevImage() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function showNextImage() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        // Button event listeners
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showPrevImage();
+        });
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showNextImage();
+        });
+
+        // Click outside image to close
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation (ArrowLeft, ArrowRight, Escape)
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrevImage();
+            if (e.key === 'ArrowRight') showNextImage();
+        });
+
+        // ==========================================
+        // 6. Mobile Navigation Menu Toggle
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+            });
+        });
+
+        // ==========================================
+        // 7. Initial Load
+        // ==========================================
+        renderGallery('all');
+    </script>
+</body>
+</html>
